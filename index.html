@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С годовщиной ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: Georgia, "Times New Roman", serif;
+            background: #21030a;
+            color: white;
+        }
+
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            transition: opacity .7s ease, transform .7s ease, visibility .7s;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(255,120,160,.20), transparent 30%);
+            pointer-events: none;
+        }
+
+        .screen-1 {
+            background: linear-gradient(135deg, #7a0016, #d71945, #ff8fa8);
+        }
+
+        .screen-2 {
+            background: linear-gradient(135deg, #3b0010, #9b1234, #e94b75);
+        }
+
+        .screen-3 {
+            background: linear-gradient(135deg, #2d0610, #7c1733, #c94d72);
+        }
+
+        .screen-4 {
+            background: linear-gradient(135deg, #17040a, #65142c, #b7355c);
+        }
+
+        .content {
+            position: relative;
+            z-index: 5;
+            width: min(94vw, 850px);
+        }
+
+        h1 {
+            margin: 0 0 22px;
+            font-size: clamp(43px, 9vw, 82px);
+            line-height: 1.05;
+            text-shadow: 0 8px 30px rgba(0,0,0,.3);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: clamp(32px, 6vw, 58px);
+        }
+
+        .intro-text {
+            margin: 0 auto 38px;
+            max-width: 650px;
+            font-size: clamp(21px, 4vw, 31px);
+            line-height: 1.45;
+        }
+
+        .small-text {
+            font-size: clamp(18px, 3vw, 23px);
+            line-height: 1.5;
+            margin: 0 auto 28px;
+            max-width: 650px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 999px;
+            padding: 16px 32px;
+            background: white;
+            color: #9d1536;
+            font: inherit;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 16px 42px rgba(0,0,0,.38);
+        }
+
+        .heart-big {
+            font-size: clamp(55px, 11vw, 100px);
+            margin-bottom: 10px;
+            animation: beat 1.5s infinite;
+        }
+
+        .photo-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin: 25px auto;
+        }
+
+        .photo-card {
+            width: min(39vw, 300px);
+            min-width: 220px;
+            padding: 10px;
+            background: rgba(255,255,255,.95);
+            border-radius: 22px;
+            box-shadow: 0 18px 55px rgba(0,0,0,.38);
+            transform: rotate(-2deg);
+            animation: dropIn .9s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .photo-card:nth-child(2) {
+            transform: rotate(2deg);
+            animation-delay: .18s;
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: min(48vh, 410px);
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .wedding-card {
+            width: min(72vw, 390px);
+            padding: 10px;
+            margin: 20px auto;
+            background: rgba(255,255,255,.96);
+            border-radius: 24px;
+            box-shadow: 0 20px 65px rgba(0,0,0,.4);
+            animation: dropIn 1s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .wedding-card img {
+            display: block;
+            width: 100%;
+            max-height: 48vh;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 16px;
+        }
+
+        .quote {
+            margin: 22px auto 28px;
+            max-width: 760px;
+            font-size: clamp(21px, 4vw, 29px);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .final-title {
+            font-size: clamp(31px, 6vw, 55px);
+            margin-bottom: 28px;
+        }
+
+        .final-caption {
+            margin-top: 25px;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: bold;
+        }
+
+        .floating-heart {
+            position: fixed;
+            z-index: 20;
+            bottom: -60px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            filter: drop-shadow(0 4px 7px rgba(0,0,0,.2));
+        }
+
+        .sparkle {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            animation: sparkle 1.5s ease-out forwards;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.13); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes dropIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-120px) rotate(-8deg) scale(.85);
+            }
+            70% {
+                transform: translateY(12px) rotate(2deg) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotate(-2deg) scale(1);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(.2);
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .screen {
+                padding: 18px;
+            }
+
+            .photo-row {
+                gap: 12px;
+            }
+
+            .photo-card {
+                width: 42vw;
+                min-width: 145px;
+                padding: 7px;
+            }
+
+            .photo-card img {
+                height: 35vh;
+            }
+
+            .wedding-card {
+                width: min(78vw, 360px);
+            }
+
+            button {
+                font-size: 18px;
+                padding: 14px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ЭКРАН 1 -->
+    <section id="screen1" class="screen screen-1 active">
+        <div class="content">
+            <div class="heart-big">❤️</div>
+
+            <h1>С годовщиной!</h1>
+
+            <p class="intro-text">
+                Желаю вам огромного счастья и любви.
+            </p>
+
+            <button onclick="goTo(2)">
+                Продолжить ❤️
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ЭКРАН 2 -->
+    <section id="screen2" class="screen screen-2">
+        <div class="content">
+            <div class="heart-big">💖</div>
+
+            <h2>А теперь — маленький сюрприз...</h2>
+
+            <p class="small-text">
+                Пусть этот день напомнит вам,
+                как много прекрасного вы уже создали вместе.
+            </p>
+
+            <button onclick="goTo(3); startHearts();">
+                Открыть сюрприз 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ЭКРАН 3 -->
+    <section id="screen3" class="screen screen-3">
+        <div class="content">
+            <h2>Получить совет ❤️</h2>
+
+            <p class="small-text">
+                Иногда самые важные вещи просты.
+            </p>
+
+            <button id="adviceButton" onclick="showAdvice()">
+                Получить совет 💍
+            </button>
+
+            <div id="advice" class="hidden">
+
+                <!-- ЗДЕСЬ ТОЛЬКО ФОТО МОЛОДОЖЁНОВ -->
+                <div class="wedding-card">
+                    <img src="images/photo_wedding.jpg" alt="Молодожёны">
+                </div>
+
+                <p class="quote">
+                    «Настоящая любовь — это когда спустя годы
+                    рядом остаётся человек, которого всё ещё
+                    хочется выбирать каждый день».
+                </p>
+
+                <button onclick="goTo(4)">
+                    Дальше ❤️
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ЭКРАН 4 -->
+    <section id="screen4" class="screen screen-4">
+        <div class="content">
+
+            <div class="heart-big">💞</div>
+
+            <h2 class="final-title">
+                И последнее...
+            </h2>
+
+            <div class="photo-row">
+
+                <div class="photo-card">
+                    <img src="images/photo_her.jpg" alt="Фото">
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/photo_him.jpg" alt="Фото">
+                </div>
+
+            </div>
+
+            <p class="final-caption">
+                Сделано с любовью<br>
+                от Алексея и Евгении ❤️
+            </p>
+
+        </div>
+    </section>
+
+
+    <script>
+        function goTo(number) {
+            document.querySelectorAll(".screen").forEach(function(screen) {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("screen" + number).classList.add("active");
+        }
+
+
+        function startHearts() {
+            // Сердечки будут лететь несколько секунд.
+            for (let i = 0; i < 55; i++) {
+                setTimeout(function() {
+                    createHeart();
+                }, i * 90);
+            }
+        }
+
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+
+            const symbols = ["❤️", "💖", "💕", "💗", "💞"];
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (18 + Math.random() * 35) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+                heart.remove();
+            }, 8500);
+        }
+
+
+        function showAdvice() {
+            document.getElementById("adviceButton").classList.add("hidden");
+            document.getElementById("advice").classList.remove("hidden");
+
+            // Небольшой дополнительный дождь из сердечек.
+            for (let i = 0; i < 18; i++) {
+                setTimeout(function() {
+                    createHeart();
+                }, i * 120);
+            }
+        }
+    </script>
+
+</body>
+</html>
